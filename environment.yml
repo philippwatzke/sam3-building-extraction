@@ -1,0 +1,47 @@
+name: geosam-pipeline
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - nodefaults # only use conda-forge packages
+
+dependencies:
+  - python=3.12
+  - pip
+
+  # Numerical stack
+  - numpy
+
+  # Geospatial stack via Conda to avoid GDAL/Fiona/Fasterio wheel issues
+  - gdal
+  - rasterio>=1.4,<1.5
+  - fiona
+  - geopandas>=1.0
+  - shapely>=2.0
+  - pyproj>=3.6
+
+  # Runtime dependencies available from Conda
+  - requests
+  - pillow
+
+  # Development tooling
+  - pytest
+  - pytest-cov
+  - httpx
+  - ruff
+
+  - pip:
+    # CUDA PyTorch wheels
+    - --extra-index-url https://download.pytorch.org/whl/cu128
+    - torch==2.10.0+cu128
+    - torchvision==0.25.0+cu128
+
+    # SAM3.1 is installed separately from the official Meta repository because
+    # CUDA/PyTorch compatibility is machine-specific. See README for setup.
+
+    #OpenCV for CLAHE without GUI dependencies
+    - opencv-python-headless
+
+    #Test helpers and editable install
+    - responses
+    - -e .[dev]

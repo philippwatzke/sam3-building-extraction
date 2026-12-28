@@ -1,0 +1,104 @@
+{
+  "iou_thresholds": [0.3, 0.5],
+  "component_iou_threshold": 0.3,
+  "reference_variants": [
+    {
+      "name": "aggregated_min4",
+      "dissolve_touching": true,
+      "gap_tolerance_m": 0.2,
+      "min_area_m2": 4.0
+    },
+    {
+      "name": "aggregated_min50",
+      "dissolve_touching": true,
+      "gap_tolerance_m": 0.2,
+      "min_area_m2": 50.0
+    }
+  ],
+  "aois": [
+    {
+      "name": "muenchen_urban_is",
+      "split": "is",
+      "structure": "urban",
+      "description": "Dense urban area, Munich Maxvorstadt.",
+      "bbox": [689927, 5335832, 690727, 5336632],
+      "reference_raw": "data/reference/hu_by/raw/091_Oberbayern_Hausumringe/hausumringe.shp",
+      "reference_layer": null
+    },
+    {
+      "name": "ingolstadt_urban_oos",
+      "split": "oos",
+      "structure": "urban",
+      "description": "Dense urban area, Ingolstadt old town.",
+      "bbox": [677759, 5403690, 678559, 5404490],
+      "reference_raw": "data/reference/hu_by/raw/091_Oberbayern_Hausumringe/hausumringe.shp",
+      "reference_layer": null
+    },
+    {
+      "name": "neufahrn_suburban_is",
+      "split": "is",
+      "structure": "suburban",
+      "description": "Residential area, Neufahrn near Freising.",
+      "bbox": [697100, 5354340, 697900, 5355140],
+      "reference_raw": "data/reference/hu_by/raw/091_Oberbayern_Hausumringe/hausumringe.shp",
+      "reference_layer": null
+    },
+    {
+      "name": "haunwoehr_suburban_oos",
+      "split": "oos",
+      "structure": "suburban",
+      "description": "Residential area, Ingolstadt-Haunwoehr.",
+      "bbox": [677220, 5401083, 678020, 5401883],
+      "reference_raw": "data/reference/hu_by/raw/091_Oberbayern_Hausumringe/hausumringe.shp",
+      "reference_layer": null
+    },
+    {
+      "name": "langenbach_rural_is",
+      "split": "is",
+      "structure": "rural",
+      "description": "Rural area, Langenbach near Freising.",
+      "bbox": [710637, 5368694, 711437, 5369494],
+      "reference_raw": "data/reference/hu_by/raw/091_Oberbayern_Hausumringe/hausumringe.shp",
+      "reference_layer": null
+    },
+    {
+      "name": "ampfing_rural_oos",
+      "split": "oos",
+      "structure": "rural",
+      "description": "Rural area, Ampfing near Muehldorf am Inn.",
+      "bbox": [753133, 5349850, 753933, 5350650],
+      "reference_raw": "data/reference/hu_by/raw/091_Oberbayern_Hausumringe/hausumringe.shp",
+      "reference_layer": null
+    },
+    {
+      "name": "feldkirchen_industrial_is",
+      "split": "is",
+      "structure": "industrial",
+      "description": "Commercial and industrial area, Feldkirchen near Munich.",
+      "bbox": [703678, 5336220, 704478, 5337020],
+      "reference_raw": "data/reference/hu_by/raw/091_Oberbayern_Hausumringe/hausumringe.shp",
+      "reference_layer": null
+    },
+    {
+      "name": "burghausen_industrial_oos",
+      "split": "oos",
+      "structure": "industrial",
+      "description": "Industrial area, Burghausen.",
+      "bbox": [784940, 5343569, 785740, 5344369],
+      "reference_raw": "data/reference/hu_by/raw/091_Oberbayern_Hausumringe/hausumringe.shp",
+      "reference_layer": null
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "sam_only",
+      "prediction_path_template": "data/results/{aoi}_sam_only.gpkg",
+      "prediction_layer": "polygons"
+    },
+    {
+      "name": "sam_ndsm_min15",
+      "prediction_path_template": "data/results/{aoi}_sam_ndsm_min15.gpkg",
+      "prediction_layer": "polygons"
+    }
+  ]
+}

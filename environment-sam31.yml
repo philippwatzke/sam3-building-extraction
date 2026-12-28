@@ -1,0 +1,39 @@
+name: geosam-sam31
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.12
+  - pip
+  - numpy>=1.26,<2
+  - affine
+  - rasterio>=1.4,<1.5
+  - shapely>=2.0
+  - pyproj>=3.6
+  - setuptools<81
+  - fiona
+  - geopandas>=1.0
+  - pydantic>=2
+  - pydantic-settings
+  - requests
+
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.10.0+cu128
+      - torchvision==0.25.0+cu128
+
+      # Keep Pillow in the same pip runtime layer as torchvision on Windows.
+      # The Conda Pillow build can fail to load _imaging after torchvision imports.
+      - pillow==12.2.0
+
+      # SAM3 currently pins numpy<2. OpenCV 4.12 requires numpy>=2,
+      # so this smoke runtime uses the latest compatible OpenCV 4.11 line.
+      - opencv-python-headless==4.11.0.86
+
+      # Additional runtime imports used by the current official Meta sam3 codebase.
+      # The sam3 package is still installed separately from a pinned external Git checkout.
+      - einops==0.8.2
+      - triton-windows==3.7.0.post26
+      - pycocotools==2.0.11
+      - psutil==7.2.2

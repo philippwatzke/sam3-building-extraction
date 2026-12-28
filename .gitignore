@@ -1,0 +1,40 @@
+# Raster data
+*.tif
+*.tiff
+*.vrt
+
+# Vector data
+*.gpkg
+
+# SQLite / Database
+*.sqlite
+*.db
+
+# Model checkpoints
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# Local runtime data
+data/
+outputs/
+smoke-output/
+external/
+
+# Environment variables
+.env
+!.env.example
+
+# Installation artifacts
+*.egg-info/
+.eggs/
+
+# VSCode settings
+.vscode/settings.json
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/

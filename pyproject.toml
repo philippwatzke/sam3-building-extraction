@@ -1,0 +1,65 @@
+[project]
+name = "geosam-pipeline"
+version = "0.1.0"
+description = "Zero-shot text-to-polygon pipeline for segmentation of DOP20 orthophotos with SAM 3 and geospatial post-processing."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{name = "Philipp Watzke"}]
+
+dependencies = [
+  "numpy>=1.26,<2",
+  "pydantic>=2",
+  "pydantic-settings",
+  "requests",
+  "rasterio>=1.4,<1.5",
+  "geopandas>=1.0",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "fiona",
+  "pillow",
+  "opencv-python-headless>=4.11,<4.13",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "responses",
+  "httpx",
+  "ruff",
+]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["geosam*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # Checks style violations
+    "F",   # Detects real errors
+    "I",   # Sorts imports
+    "B",   # Detects logical pitfalls (Bugbear)
+    "UP",  # Suggests modern Python syntax
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double" 
+indent-style = "space"
+line-ending = "auto"
+
