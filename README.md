@@ -90,7 +90,7 @@ python scripts/run_building_evaluation_matrix.py --config configs/evaluation/bui
 
 ## Background
 
-I built this pipeline for my student research project in Geovisualisation at the Technical University of Applied Sciences Würzburg-Schweinfurt (THWS) in 2026.
+I built this pipeline for my student research project in Geovisualisation at the Technical University of Applied Sciences Würzburg-Schweinfurt (THWS). The project was submitted in August 2026. This repository contains the code as submitted, tagged `v1.0`. It was made public in December 2026 as a single commit, so the commit date is not the date of the work.
 
 **Use of AI tools:** An earlier proof of concept was developed with Claude. I used OpenAI Codex to analyse its architecture and plan the rebuild. I then rebuilt the pipeline step by step in a new repository, and checked and adapted the suggestions along the way.
 
